@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2239">
+<title>ANVI Hospital | Modern Clinical Management 2027 v8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========================================================= -->
+<!-- MODERN HOSPITAL WEBSITE FRONT PAGE + STAFF LOGIN PORTAL   -->
+<!-- ========================================================= -->
+<div class="login-screen" id="loginScreen">
+  <header class="site-nav">
+    <div class="site-brand">
+      <div class="site-logo-box" id="frontLogoBox">A<span>+</span></div>
+      <div>
+        <b id="frontHospitalName">ANVI New Born and Child Hospital</b>
+        <small id="frontHospitalLoc">Lalpur, Ranchi, Jharkhand · NABH-Aligned Care</small>
+      </div>
+    </div>
+    <div class="site-nav-right">
+      <span class="nabh-chip">✓ NABH Standards</span>
+      <span class="emerg-pill">🚑 24×7 Emergency: <span id="frontHospitalPhone">+91 98765 00000</span></span>
+    </div>
+  </header>
+
+  <section class="site-hero">
+    <div class="site-hero-inner">
+      <div>
+        <div class="hero-kicker">🏥 MODERN MULTI-DEPARTMENT HOSPITAL PORTAL</div>
+        <h1>Compassionate Care, <span>Connected Digital Records.</span></h1>
+        <p>Welcome to our unified hospital management platform—designed for fast clinical workflows, NABH-compliant documentation, instant chronological patient reading, and official hospital letterhead PDF reports.</p>
+        <div class="hero-metrics">
+          <div class="hero-metric"><b>24 × 7</b><small>Emergency & NICU / PICU</small></div>
+          <div class="hero-metric"><b>100%</b><small>Digital X-ray, Lab & UHID</small></div>
+          <div class="hero-metric"><b>NABH</b><small>SOAP, MEWS & Discharge</small></div>
+        </div>
+      </div>
+
+      <div class="login-portal-card">
+        <div class="eyebrow">HOSPITAL STAFF PORTAL</div>
+        <h2 style="margin-bottom:3px">Sign in to your department</h2>
+        <p class="muted" style="margin-bottom:8px">Patient registration is restricted to <b>Admin</b> & <b>Doctor / Nursing</b>.</p>
+
+        <div class="role-grid" id="roleGrid">
+          <button type="button" class="role-tile selected" data-role="admin">
+            <span class="r-ic">🛡️</span>
+            <b>Admin</b>
+            <small>Full control, logo, letterhead PDFs & roles</small>
+          </button>
+          <button type="button" class="role-tile" data-role="doctor">
+            <span class="r-ic">🩺</span>
+            <b>Doctor / Nursing</b>
+            <small>Register, SOAP, date-wise reader & discharge</small>
+          </button>
+          <button type="button" class="role-tile" data-role="lab">
+            <span class="r-ic">🧪</span>
+            <b>Laboratory</b>
+            <small>Upload, edit, delete & print Lab PDFs</small>
+          </button>
+          <button type="button" class="role-tile" data-role="radiology">
+            <span class="r-ic">🩻</span>
+            <b>Radiology</b>
+            <small>Upload X-ray/CT/USG, edit & print PDFs</small>
+          </button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-grid" style="margin:0 0 12px">
+            <label>Staff Name (optional)<input id="loginName" placeholder="e.g. Dr. Verma / Sister Priya"></label>
+            <label>Access PIN *<input id="loginPin" type="password" inputmode="numeric" required placeholder="Enter PIN" value="1234"></label>
+          </div>
+          <button type="submit" class="primary" style="width:100%;justify-content:center;padding:11px">Sign in to Hospital Workspace →</button>
+        </form>
+
+        <div class="demo-pins">
+          <b>Default PINs</b> (Admin can update in Settings):
+          Admin <b>1234</b> · Doctor/Nursing <b>2222</b> · Lab <b>3333</b> · Radiology <b>4444</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-services">
+    <div class="eyebrow">OUR CLINICAL DEPARTMENTS & FACILITIES</div>
+    <h2>Modern Treatment & Diagnostics Under One Roof</h2>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-ic blue">🩺</div><b>Neonatology & Pediatrics</b><p>Dedicated NICU/PICU monitoring, MEWS early warning scores, fluid balance graphs, and structured SOAP rounds.</p></div>
+      <div class="svc-card"><div class="svc-ic teal">🩻</div><b>Digital Radiology & X-ray</b><p>Instant X-ray, CT, USG, and MRI report uploads with radiation safety verification and slide-to-next image viewer.</p></div>
+      <div class="svc-card"><div class="svc-ic purple">🧪</div><b>24×7 Pathology Lab</b><p>Sample tracking, critical value read-back alerts, and instant hospital letterhead laboratory report PDFs.</p></div>
+      <div class="svc-card"><div class="svc-ic orange">⇪</div><b>NABH Discharge & AI</b><p>AI-assisted discharge summary compilation with prescribed medicines, warning signs, and official letterhead PDF export.</p></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div><b style="color:#fff" id="footerHospitalName">ANVI New Born and Child Hospital</b> · <span id="footerHospitalLoc">Lalpur, Ranchi, Jharkhand</span></div>
+    <div>High-Load IndexedDB Clinical Suite v8 · Official Letterhead PDF Ready</div>
+  </footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- MAIN APPLICATION SHELL                                    -->
+<!-- ========================================================= -->
+<div class="app-shell hidden" id="appShell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark" id="sideLogoBox">A<span>+</span></div>
+    <div><b>ANVI <em>HOSPITAL</em></b><small>NABH CARE • RECORDS • INSIGHT</small></div>
+  </div>
+  <div class="facility"><span class="pulse"></span><div><b id="sideFacility">ANVI Hospital</b><small id="sideRoleSubtitle">NABH Suite v8</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-item active" data-view="overview" data-roles="admin,doctor,lab,radiology"><span>◫</span> Overview</button>
+    <button class="nav-item" data-view="patients" data-roles="admin,doctor,lab,radiology"><span>♙</span> Patient registry <i id="patientCount">0</i></button>
+    <div class="nav-label">NABH CLINICAL DEPARTMENTS</div>
+    <button class="nav-item" data-view="doctor" data-roles="admin,doctor"><span>✚</span> Doctor notes (SOAP)</button>
+    <button class="nav-item" data-view="lab" data-roles="admin,doctor,lab"><span>⌁</span> Laboratory</button>
+    <button class="nav-item" data-view="radiology" data-roles="admin,doctor,radiology"><span>▧</span> Radiology / X-ray</button>
+    <button class="nav-item" data-view="nursing" data-roles="admin,doctor"><span>♡</span> Nursing & MEWS</button>
+    <button class="nav-item" data-view="fluid" data-roles="admin,doctor"><span>◉</span> Fluid balance</button>
+    <button class="nav-item" data-view="transfer" data-roles="admin,doctor"><span>⇄</span> ISBAR transfers</button>
+    <button class="nav-item" data-view="lifesupport" data-roles="admin,doctor"><span>♥</span> Life support / ICU</button>
+    <button class="nav-item" data-view="discharge" data-roles="admin,doctor"><span>⇪</span> Discharge summary <b class="new-tag">NABH</b></button>
+    <button class="nav-item" data-view="other" data-roles="admin,doctor"><span>📎</span> Consent & docs</button>
+    <div class="nav-label" data-roles="admin,doctor">INSIGHT & GOVERNANCE</div>
+    <button class="nav-item" data-view="reports" data-roles="admin"><span>▤</span> Reports & audit</button>
+    <button class="nav-item" data-view="ai" data-roles="admin,doctor"><span>✧</span> Free AI illness check <b class="new-tag">FREE</b></button>
+    <button class="nav-item" data-view="settings" data-roles="admin"><span>⚙</span> Settings, logo & roles</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="storage-pill"><span>⚡ IndexedDB Engine</span><b id="storageUsageText">Ready</b></div>
+    <div class="user-mini">
+      <div class="avatar" id="sideAvatar">AD</div>
+      <div style="min-width:0;flex:1"><b id="sideUserName">Administrator</b><small id="sideUserRole">Admin</small></div>
+      <button class="secondary" id="logoutBtnSide" style="padding:5px 9px;font-size:11px">Logout</button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+    <div class="crumb">ANVI Hospital <span>/</span> <b id="crumb">Overview</b></div>
+  </div>
+  <div class="top-actions">
+    <span class="nabh-chip">✓ NABH Aligned</span>
+    <div class="today" id="today"></div>
+    <span class="role-pill admin" id="topRolePill">🛡️ Admin</span>
+    <button class="icon-btn" id="notifBtn" title="Clinical Alerts">🔔<i id="notifCount" style="display:none">0</i></button>
+    <button class="secondary" id="switchRoleBtn" style="padding:7px 11px;font-size:11.5px">⇄ Switch Role</button>
+  </div>
+</header>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="panel-head" style="margin-bottom:10px">
+    <h3>Clinical & Critical Alerts</h3>
+    <button class="text-btn" id="closeNotif">Close</button>
+  </div>
+  <div id="notifList" class="empty">No alerts yet.</div>
+</div>
+
+<div class="content">
+<!-- OVERVIEW -->
+<section class="page active" id="view-overview">
+  <div class="welcome">
+    <div>
+      <div class="eyebrow" id="welcomeEyebrow">YOUR HOSPITAL AT A GLANCE</div>
+      <h1 id="welcomeHeading">Good morning, <span>Administrator.</span></h1>
+      <p id="welcomeSub">Popup entry reader, date-wise chronological writer view, slide-to-next document viewer, and official hospital letterhead PDFs.</p>
+    </div>
+    <div class="btn-row">
+      <button class="secondary" id="loadDemoBtn">Load demo patient</button>
+      <button class="primary" id="overviewRegisterBtn" data-action="new-patient">＋ Register patient</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-top"><span>Registered patients</span><span class="stat-icon blue">♙</span></div><strong id="statPatients">0</strong><small>Stored in high-capacity IndexedDB</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Clinical entries</span><span class="stat-icon purple">▤</span></div><strong id="statEntries">0</strong><small>SOAP, labs, vitals, ISBAR & docs</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Uploaded files</span><span class="stat-icon teal">📎</span></div><strong id="statFiles">0</strong><small>Slide-to-next X-rays & PDFs</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Active life support</span><span class="stat-icon red">♥</span></div><strong id="statICU">0</strong><small>Ongoing O₂ / ventilator runs</small></div>
+  </div>
+
+  <div class="section-head">
+    <div><h2>Your department workspace</h2><p>Quick access tailored to your logged-in role.</p></div>
+    <button class="text-btn" data-view="patients">View all patients →</button>
+  </div>
+
+  <div class="module-grid" id="overviewModules"></div>
+
+  <div class="bottom-grid">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Recently registered patients</h3><p>Two-identifier NABH patient list</p></div><button class="text-btn" data-view="patients">Open registry</button></div>
+      <div id="recentPatients" class="empty">No patients registered yet. Click "Load demo patient" or register a patient to begin.</div>
+    </div>
+    <div class="panel tip-panel">
+      <div class="ai-orb">✧</div>
+      <div>
+        <span class="eyebrow">ROLE & LETTERHEAD PDF READY</span>
+        <h3 id="roleTipTitle">Full Administrator Access</h3>
+        <p id="roleTipBody">Upload your hospital logo in Settings to brand the front page, sidebar, and every downloaded letterhead PDF automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENTS (PAGINATED) -->
+<section class="page" id="view-patients">
+  <div class="page-title">
+    <div><div class="eyebrow">NABH PATIENT DIRECTORY</div><h1>Patient registry</h1><p>Paginated high-speed search across UHID-linked records.</p></div>
+    <button class="primary" id="registryRegisterBtn" data-action="new-patient">＋ Register patient</button>
+  </div>
+  <div class="toolbar">
+    <div class="searchbox">⌕ <input id="patientSearch" placeholder="Instant search by name, UHID, guardian, phone, ward…"></div>
+    <div class="btn-row">
+      <select id="statusFilter" style="width:auto">
+        <option value="all">All statuses</option>
+        <option value="admitted">Admitted</option>
+        <option value="icu">Active ICU / O₂</option>
+        <option value="discharged">Discharged</option>
+      </select>
+      <span class="muted" id="registryCount">0 records</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PATIENT & GUARDIAN</th><th>UHID</th><th>AGE / SEX / WEIGHT</th><th>TRIAGE & WARD</th><th>FILES</th><th>STATUS</th><th>ACTION</th></tr></thead>
+      <tbody id="patientRows"><tr><td colspan="7" class="empty">No patient records.</td></tr></tbody>
+    </table>
+    <div class="pager" id="registryPager">
+      <span id="pagerInfo">Showing 0–0 of 0</span>
+      <div class="btn-row">
+        <button class="secondary" id="prevPageBtn" style="padding:5px 11px">← Prev</button>
+        <button class="secondary" id="nextPageBtn" style="padding:5px 11px">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT RECORD -->
+<section class="page" id="view-records">
+  <div class="page-title">
+    <div>
+      <div class="eyebrow">NABH LONGITUDINAL PATIENT FILE</div>
+      <h1 id="recordName">Patient record</h1>
+      <p id="recordMeta">Select a patient from the registry.</p>
+    </div>
+    <div class="btn-row" id="recordHeaderActions"></div>
+  </div>
+  <div class="patient-banner" id="patientBanner"></div>
+  <div class="record-tabs" id="recordTabs"></div>
+  <div class="panel record-panel" id="recordPanel"></div>
+</section>
+
+<!-- FREE AI ILLNESS IDENTIFIER -->
+<section class="page" id="view-ai">
+  <div class="page-title">
+    <div><div class="eyebrow">FREE ASSISTIVE INTELLIGENCE</div><h1>AI patient illness identifier</h1><p>Free client-side screening from recorded vitals, fluid balance, labs, radiology & symptoms.</p></div>
+    <span class="pill">100% FREE • CLIENT-SIDE</span>
+  </div>
+  <div class="notice warning">Clinical safety boundary: This assistant suggests differential possibilities for educational clinician review only. It is not a confirmed diagnosis or prescription.</div>
+  <div class="ai-layout">
+    <div class="panel">
+      <h3>1. Patient & symptom input</h3>
+      <label>Select patient / UHID</label>
+      <select id="aiPatient"><option value="">— Optional: choose patient —</option></select>
+      <label style="margin-top:12px">Tap symptoms observed</label>
+      <div class="symptom-chips" id="symptomChips"></div>
+      <label>Additional symptoms / doctor notes</label>
+      <textarea id="aiFocus" rows="2" placeholder="Example: high fever since 3 days, loose motions, poor urine output..."></textarea>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="primary" id="identifyIllnessBtn">✧ Identify possible illness (Free)</button>
+        <button class="secondary" id="makeSummary">Build full record summary</button>
+        <button class="secondary" id="copyPromptBtn">Copy prompt</button>
+      </div>
+      <div id="aiDxResults" style="margin-top:16px"></div>
+    </div>
+    <div class="panel">
+      <div class="ai-orb" style="margin-bottom:10px">✧</div>
+      <h3>Structured summary & optional Ollama</h3>
+      <div id="aiOutput" class="ai-output">Select a patient or tap symptoms, then click "Identify possible illness (Free)".</div>
+      <div class="code-note"><b>Optional free local LLM:</b> Run <code>ollama serve</code> locally with <code>llama3.2</code> or <code>medllama2</code>.</div>
+      <div class="form-grid" style="margin:8px 0">
+        <label>Ollama URL<input id="ollamaUrl" value="http://localhost:11434/api/generate"></label>
+        <label>Model name<input id="ollamaModel" value="llama3.2"></label>
+      </div>
+      <button class="secondary" id="runOllamaBtn">Send summary to local Ollama</button>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS & AUDIT (Admin) -->
+<section class="page" id="view-reports">
+  <div class="page-title">
+    <div><div class="eyebrow">NABH GOVERNANCE & OVERSIGHT</div><h1>Reports & audit trail</h1><p>Department counts, file totals, and staff activity log.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><span>Patients</span><strong id="rPatients">0</strong></div>
+    <div class="stat-card"><span>Clinical entries</span><strong id="rEntries">0</strong></div>
+    <div class="stat-card"><span>Uploaded files</span><strong id="rFiles">0</strong></div>
+    <div class="stat-card"><span>Active life support</span><strong id="rLife">0</strong></div>
+  </div>
+  <div class="panel"><h3>Department record counts</h3><div id="deptCounts"></div></div>
+  <div class="panel"><h3>Recent staff activity log</h3><div id="auditLog" class="empty">No activity recorded yet.</div></div>
+</section>
+
+<!-- SETTINGS, LOGO UPLOAD & ROLES (Admin) -->
+<section class="page" id="view-settings">
+  <div class="page-title"><div><div class="eyebrow">ADMIN CONFIGURATION & BRANDING</div><h1>Settings, hospital logo & roles</h1><p>Upload your hospital logo for the front page and all letterhead PDFs, manage PINs, and export backups.</p></div></div>
+  <div class="ai-layout">
+    <div class="panel">
+      <h3>Hospital Logo & Letterhead Profile</h3>
+      <div class="logo-upload-preview">
+        <img id="settingsLogoPreview" src="" alt="Hospital Logo" style="display:none">
+        <div id="settingsLogoPlaceholder" class="brand-mark" style="width:64px;height:64px;font-size:26px">A<span>+</span></div>
+        <div style="flex:1">
+          <b>Official Hospital Logo</b>
+          <p class="muted" style="font-size:11.5px;margin:2px 0 8px">Appears on the front website, sidebar, and every downloaded letterhead PDF.</p>
+          <div class="btn-row">
+            <label class="primary" style="cursor:pointer;margin:0;padding:7px 12px;font-size:11.5px">↑ Upload / Change Logo<input type="file" id="hospitalLogoInput" accept="image/*" style="display:none"></label>
+            <button type="button" class="danger" id="removeLogoBtn" style="padding:7px 12px;font-size:11.5px">Remove Logo</button>
+          </div>
+        </div>
+      </div>
+
+      <label style="margin-top:10px">Facility name<input id="facilityName" value="ANVI New Born and Child Hospital"></label>
+      <label style="margin-top:10px">Hospital Tagline / Reg. No. (Letterhead sub-line)<input id="facilityTagline" value="Multi-Specialty Pediatric & Neonatal Care · Reg. No. JH/RNC/2027"></label>
+      <label style="margin-top:10px">Location / Full Address<input id="facilityLocation" value="Lalpur, Ranchi, Jharkhand"></label>
+      <div class="form-grid" style="margin:10px 0 0">
+        <label>24×7 Emergency Phone<input id="facilityPhone" value="+91 98765 00000"></label>
+        <label>Email / Website<input id="facilityEmail" value="care@anvihospital.in"></label>
+      </div>
+      <label style="margin-top:10px">UHID prefix<input id="uhidPrefix" value="ANVI"></label>
+      <button class="primary" id="saveSettings" style="margin-top:14px">Save letterhead & profile</button>
+    </div>
+
+    <div class="panel">
+      <h3>Department login PINs</h3>
+      <p class="muted" style="margin-bottom:10px">Patient registration is strictly limited to Admin & Doctor/Nursing.</p>
+      <div class="form-grid" style="margin:0 0 12px">
+        <label>Admin PIN<input id="pinAdmin" type="text"></label>
+        <label>Doctor / Nursing PIN<input id="pinDoctor" type="text"></label>
+        <label>Laboratory PIN<input id="pinLab" type="text"></label>
+        <label>Radiology PIN<input id="pinRadiology" type="text"></label>
+      </div>
+      <button class="teal-btn" id="savePinsBtn">Update role PINs</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h3>Attending Consultants (Dropdown List)</h3>
+      <p class="muted" style="margin-bottom:8px">Consultants added here automatically appear in the Patient Registration dropdown.</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input id="newConsultantInput" placeholder="e.g. Dr. A. Verma (Pediatrics)" style="flex:1">
+        <button type="button" class="primary" id="addConsultantBtn">＋ Add</button>
+      </div>
+      <div id="consultantList" class="consultant-list"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h3>High-Load Storage & Backup</h3>
+      <div id="storageHealthBox" class="notice" style="margin:8px 0 12px">Checking IndexedDB capacity…</div>
+      <div class="btn-row">
+        <button class="secondary" id="exportDataBtn">↓ Export JSON backup</button>
+        <label class="secondary" style="cursor:pointer;margin:0">↑ Import JSON<input type="file" id="importDataInput" accept=".json" style="display:none"></label>
+        <button class="secondary" id="stressTestBtn">⚡ Stress-test (+100 patients)</button>
+        <button class="danger" id="clearDataBtn">Clear all data</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+</div>
+
+<!-- NABH REGISTER / EDIT PATIENT DIALOG -->
+<dialog id="patientDialog">
+  <form method="dialog" id="patientForm">
+    <input type="hidden" name="editUhid" id="editUhid">
+    <div class="modal-head"><div><span class="eyebrow">NABH AAC · PATIENT REGISTRATION</span><h2 id="patientModalTitle">Register patient</h2></div><button class="close" type="button" id="closePatientModal">×</button></div>
+    <div class="form-grid">
+      <div id="patientFormError" class="form-error-banner"></div>
+      <label>Full name *<input name="name" required placeholder="Patient full name (Identifier 1)"></label>
+      <label>Father / Mother / Guardian name<input name="guardian" placeholder="Guardian / Parent full name"></label>
+      <label>Date of birth<input name="dob" id="patientDobInput" type="date"></label>
+      <label>Age (auto-generated from DOB) *<input name="age" id="patientAgeInput" type="number" min="0" step="0.01" placeholder="Auto-fills from DOB or enter manually"><small id="dobAgePreview" class="age-auto-preview"></small></label>
+      <label>Weight (kg) *<input name="weight" type="number" min="0.1" step="0.01" required placeholder="e.g. 14.5 or 3.2"></label>
+      <label>Sex *<select name="sex" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+      <label>Blood group<select name="blood"><option value="">Not recorded</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+      <label>Admission type<select name="admType"><option>IPD (In-Patient)</option><option>NICU / PICU</option><option>Emergency</option><option>OPD</option><option>Day Care</option></select></label>
+      <label>Triage priority (NABH)<select name="triage"><option>Green (Routine)</option><option>Yellow (Urgent)</option><option>Red (Emergency)</option></select></label>
+      <label>Medico-Legal Case (MLC)<select name="mlc"><option>No</option><option>Yes (MLC)</option></select></label>
+      <label>Ward / Bed No.<input name="ward" placeholder="e.g. NICU-2, Pediatric Ward B4"></label>
+      <label>Attending Consultant *<select name="doctor" id="patientDoctorSelect" required><option value="">— Select Attending Consultant —</option></select></label>
+      <label>Mobile / Contact No.<input name="phone" inputmode="tel" placeholder="Primary contact number"></label>
+      <label>Emergency Contact / Next of Kin<input name="nok" placeholder="Name & phone of relative"></label>
+      <label>ID Proof (Type & Last 4)<input name="idProof" placeholder="e.g. Aadhaar ****1234"></label>
+      <label class="wide">Address<textarea name="address" rows="2" placeholder="Complete residential address"></textarea></label>
+      <label class="wide">Known Allergies / Drug Alerts (NABH Safety) *<textarea name="allergies" rows="2" required placeholder="Write specific drug/food allergies or NKDA"></textarea></label>
+    </div>
+    <div class="modal-actions"><button class="secondary" type="button" id="cancelPatientModal">Cancel</button><button class="primary" type="submit" id="savePatient">Create patient UHID</button></div>
+  </form>
+</dialog>
+
+<!-- POPUP ENTRY VIEW MODAL (FOR EVERY SECTION) -->
+<dialog id="entryViewDialog" class="reader-dialog">
+  <div class="modal-body-pad">
+    <div class="modal-head">
+      <div><span class="eyebrow" id="evDept">CLINICAL RECORD</span><h2 id="evTitle">Entry Details</h2><small class="muted" id="evMeta"></small></div>
+      <button class="close" id="evClose">×</button>
+    </div>
+    <div id="evBody" class="writer-sheet"></div>
+    <div id="evFiles" class="preview-strip" style="margin-top:14px"></div>
+  </div>
+</dialog>
+
+<!-- CHRONOLOGICAL DATE-WISE WRITER READER MODAL (DOCTOR & ADMIN) -->
+<dialog id="chronologicalDialog" class="reader-dialog">
+  <div class="modal-body-pad">
+    <div class="modal-head" style="align-items:center">
+      <div>
+        <span class="eyebrow">CHRONOLOGICAL CLINICAL READER · WRITER FORMAT</span>
+        <h2 id="chronoTitle">Complete Patient Timeline</h2>
+        <small class="muted" id="chronoSub">All saved entries across all sections arranged date-wise for easy reading.</small>
+      </div>
+      <div class="btn-row">
+        <select id="chronoOrder" style="width:auto;padding:6px 10px;font-size:12px">
+          <option value="desc">Newest Date First</option>
+          <option value="asc">Oldest Date First (Book Order)</option>
+        </select>
+        <button class="primary" id="chronoPrintBtn" style="padding:7px 12px;font-size:12px">🖨 Print Letterhead PDF</button>
+        <button class="close" id="chronoClose">×</button>
+      </div>
+    </div>
+    <div id="chronoBody" class="writer-sheet"></div>
+  </div>
+</dialog>
+
+<!-- SLIDE-TO-NEXT LIGHTBOX / DOCUMENT CAROUSEL -->
+<dialog id="lightbox" class="lightbox">
+  <div class="lightbox-inner">
+    <div class="modal-head" style="margin:0;align-items:center">
+      <div>
+        <b id="lbTitle" style="font-size:15px">File preview</b>
+        <span class="slide-counter" id="lbCounter" style="margin-left:8px">1 / 1</span><br>
+        <small id="lbMeta" style="color:#9db4cc"></small>
+      </div>
+      <div class="btn-row">
+        <button class="secondary" id="lbZoomOut">－</button>
+        <button class="secondary" id="lbZoomReset">100%</button>
+        <button class="secondary" id="lbZoomIn">＋</button>
+        <a class="primary" id="lbDownload" download>↓ Download</a>
+        <button class="close" id="lbClose">×</button>
+      </div>
+    </div>
+    <div class="lightbox-stage-wrap">
+      <button class="slide-nav prev" id="lbPrevBtn" title="Previous document (←)">‹</button>
+      <div class="lightbox-stage" id="lbStage"></div>
+      <button class="slide-nav next" id="lbNextBtn" title="Next document (→)">›</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
